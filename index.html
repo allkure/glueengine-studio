@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlueEngine Studio — ALLKURE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://3dmol.org/build/3Dmol-min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <img src="allkure_logo.png" alt="ALLKURE" class="allkure-logo" />
+    </div>
+    <div class="brand-right">
+      <span class="studio-wordmark">GlueEngine<span class="studio-accent">Studio</span></span>
+      <div class="protein-menu-wrap" id="proteinMenuWrap">
+        <button id="menuToggleBtn" class="menu-toggle-btn" type="button" aria-label="Select proteins" aria-expanded="false" title="Proteins">
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <div id="proteinDropdown" class="protein-dropdown" role="menu">
+          <div class="dropdown-header">
+            <span class="bar-label">Proteins</span>
+            <span id="slotCounter" class="slot-counter">1 / 4</span>
+          </div>
+          <div id="proteinPills" class="dropdown-list"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" class="stage cols-1"></main>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
