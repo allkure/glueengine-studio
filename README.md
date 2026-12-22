@@ -7,7 +7,7 @@
 <h1 align="center">GlueEngine Studio</h1>
 
 <p align="center">
-  Interactive 3D structural viewer for <strong>BioEmu-2</strong> ternary molecular glues, explicit-solvent MD, and alchemical FEP resistance maps.
+  Interactive 3D structural viewer for published <strong>BioEmu-2</strong> ternary molecular glue calibration benchmarks, explicit-solvent MD, and alchemical FEP resistance maps.
 </p>
 
 <p align="center">
@@ -19,37 +19,6 @@
 
 <br />
 
-<p align="center">
-  <a href="https://allkure.org/studio/">
-    <img src="docs/assets/hero_showcase.png" alt="GlueEngine Studio — 4-Pane Live Showcase" width="100%" />
-  </a>
-</p>
-
-<br />
-
-### Interactive Pocket & Transfer Views
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://allkure.org/studio/">
-        <img src="docs/assets/demo_alk_fep_atoms.png" alt="ALK–CRBN ATP-Pocket HREX-MBAR FEP in Atoms mode" width="100%" />
-      </a>
-      <br />
-      <sub><strong>ALK → CRBN · Live FEP in <code>Atoms</code> Mode</strong><br />L1196M tolerant (0.0) · L1198F escape (+4.7) · G1202R (+2.8)</sub>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://allkure.org/studio/">
-        <img src="docs/assets/demo_metex14_cbl_4a4c.png" alt="METex14 to c-Cbl–UbcH5B 4A4C transfer geometry" width="100%" />
-      </a>
-      <br />
-      <sub><strong>METex14 → c-Cbl · <code>4A4C</code> Holo-E2 Reach</strong><br />R294 anchor (−45.5) · K1101/K1102 at 26.7–29.9 Å to UbcH5B Cys85</sub>
-    </td>
-  </tr>
-</table>
-
-<br />
-
 ### Pipeline
 
 <p align="center">
@@ -58,14 +27,15 @@
 
 <br />
 
-### What's Inside
+### Published Calibration Benchmarks Included
 
-| Tier / Category | Systems Included | Highlights |
+| Category | Systems Included | Highlights |
 | :--- | :--- | :--- |
-| **`✦ In Silico Validated`** | `ALK → CRBN`, `c-MET → CRBN` | 3×10 ns post-MD PDBs, `< 5 kcal/mol` relaxed strain, 0 DDB1 clashes, live ATP-pocket FEP & 2D chemistry |
-| **`✦ Mechanistic Candidate`** | `METex14 → c-Cbl` (`4A4C`) | 4-chain holo `pY371-c-Cbl–UbcH5B` complex, zero E2 clashes, native `pY1003` degron restoration |
-| **`✦ Exploratory`** | `KRAS G12D`, VHL / c-Cbl backups | Initial 2×5 ns BioEmu-2 screens (KRAS flagged pending explicit `GDP+Mg²⁺` & paralog checks) |
-| **External Benchmarks** | `CDK12 (6TD3)`, `ENL (9DUR)`, `GSPT1 (5HXB)`, `VHL (5T35/6HAX)`, `ALK (9XZG)`, `IKZF1 (6H0F)` | `(R)-CR8`, `(S)-dHTC1`, Hanzl/Ciulli/Winter DMS FEP (`E377K`, `N351M`, `VHL R69Q` flip) |
+| **Clinical & Reference Glues** | `ALK (9XZG · TRI-611)`, `IKZF1 (6H0F · Pomalidomide)` | Phase 1/2 & FDA-approved CRBN ternary controls, GluePCA DMS |
+| **Scale & Chiral Anchors** | `CDK12 (6TD3 · (R)-CR8)`, `ENL (9DUR · (S)-dHTC1)` | `(R)-CR8` vs Roscovitine (`ΔΔG −7.1 kcal/mol`), SuFEx chiral MD control |
+| **Alchemical FEP DMS Benchmarks** | `GSPT1 (5HXB · CC-885)`, `BRD4 (5T35 · MZ1)`, `SMARCA2 (6HAX · ACBI1)` | Hanzl/Ciulli/Winter DMS FEP (`E377K`, `N351M`, `VHL R69Q` opposite-sign flip) |
+
+> **Proprietary Therapeutic Programs:** Novel ALLKURE oncology molecular glue & degrader candidates (3D poses, SMILES, explicit-water MD, and alchemical cooperativity dossiers) are **not** hosted publicly and are shared with academic and industrial partners strictly under Mutual CDA.
 
 <br />
 
@@ -81,5 +51,5 @@ python3 -m http.server 8791
 ```
 
 <p align="center">
-  <sub>Built by <a href="https://allkure.org">ALLKURE ETS</a> (Rome, Italy) · Powered by <a href="https://arxiv.org/abs/2611.27924">BioEmu-2</a>, <a href="https://openmm.org">OpenMM</a>, <a href="https://openfree.energy">OpenFE</a> &amp; <a href="https://3dmol.csb.pitt.edu">3Dmol.js</a></sub>
+  <sub>Built by <a href="https://allkure.org">ALLKURE</a> (Rome, Italy) · Powered by <a href="https://arxiv.org/abs/2611.27924">BioEmu-2</a>, <a href="https://openmm.org">OpenMM</a>, <a href="https://openfree.energy">OpenFE</a> &amp; <a href="https://3dmol.csb.pitt.edu">3Dmol.js</a></sub>
 </p>

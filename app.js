@@ -3,10 +3,7 @@
 const MAX_SLOTS = 4;
 
 const PROTEIN_CATALOG = [
-  { id: "ALK",     name: "ALK",     pdbId: "9XZG", url: "pdbs/singles/ALK.pdb",     color: "#8B5CB0", aaFull: "1,620", domainLabel: "KD 318 aa",     role: "RTK Oncogene",          context: "ALK+ NSCLC",     e3Default: "CRBN" },
-  { id: "MET",     name: "c-MET",   pdbId: "2WGJ", url: "pdbs/singles/MET.pdb",     color: "#289A84", aaFull: "1,390", domainLabel: "KD 289 aa",     role: "RTK Oncogene",          context: "NSCLC Bypass",   e3Default: "CRBN" },
-  { id: "METex14", name: "METex14", pdbId: "4A4C", url: "pdbs/singles/MET.pdb",     color: "#0D9488", aaFull: "1,343", domainLabel: "ΔEx14 289 aa",  role: "c-Cbl-Lost RTK",        context: "METex14 NSCLC",  e3Default: "c-Cbl" },
-  { id: "KRAS",    name: "KRAS",    pdbId: "7RPZ", url: "pdbs/singles/KRAS.pdb",    color: "#DC2626", aaFull: "189",   domainLabel: "G12D 168 aa",   role: "GTPase (Exploratory)",  context: "Pending GDP",    e3Default: "CRBN" },
+  { id: "ALK",     name: "ALK",     pdbId: "9XZG", url: "pdbs/singles/ALK.pdb",     color: "#8B5CB0", aaFull: "1,620", domainLabel: "KD 318 aa",     role: "RTK Clinical Bench",    context: "TRI-611 · 9XZG", e3Default: "CRBN" },
   { id: "CDK12",   name: "CDK12",   pdbId: "6TD3", url: "pdbs/singles/CDK12.pdb",   color: "#4F46E5", aaFull: "1,490", domainLabel: "KD 333 aa",     role: "Glue Scale Anchor",     context: "CR8 · 6TD3",     e3Default: "DDB1" },
   { id: "ENL",     name: "ENL",     pdbId: "9DUR", url: "pdbs/singles/ENL.pdb",     color: "#EA580C", aaFull: "559",   domainLabel: "YEATS 138 aa",  role: "SuFEx Chiral Bench",    context: "dHTC1 · 9DUR",   e3Default: "CRBN" },
   { id: "GSPT1",   name: "GSPT1",   pdbId: "5HXB", url: "pdbs/singles/GSPT1.pdb",   color: "#D97706", aaFull: "499",   domainLabel: "D3 195 aa",     role: "CRBN DMS (FEP)",        context: "Hanzl/Winter",   e3Default: "CRBN" },
@@ -15,30 +12,21 @@ const PROTEIN_CATALOG = [
   { id: "IKZF1",   name: "IKZF1",   pdbId: "6H0F", url: "pdbs/singles/IKZF1.pdb",   color: "#0D9488", aaFull: "519",   domainLabel: "ZnF2 32 aa",    role: "Zinc-Finger TF",        context: "GluePCA DMS",    e3Default: "CRBN" },
   { id: "CRBN",    name: "CRBN",    pdbId: "5HXB", url: "pdbs/singles/CRBN.pdb",    color: "#EB653B", aaFull: "442",   domainLabel: "380 aa res.",   role: "E3 Substrate Receptor", context: "CRL4 Ligase",    e3Default: null },
   { id: "VHL",     name: "VHL",     pdbId: "5T35", url: "pdbs/singles/VHL.pdb",     color: "#2563EB", aaFull: "213",   domainLabel: "149 aa res.",   role: "E3 Substrate Receptor", context: "CRL2 Ligase",    e3Default: null },
-  { id: "CBL",     name: "c-Cbl",   pdbId: "4A4C", url: "pdbs/singles/CBL.pdb",     color: "#0891B2", aaFull: "906",   domainLabel: "TKB-RING 388",  role: "Native RTK E3 Ligase",  context: "pY371 Active",   e3Default: null },
 ];
 
 const GLUE_STAGE_LABEL = {
-  ALLKURE_ALK_01: "✦ In Silico Validated",
-  ALLKURE_MET_01: "✦ In Silico Validated",
-  ALLKURE_MET_CBL01: "✦ Mechanistic Candidate",
-  ALLKURE_KRAS_01: "✦ Exploratory (Pending GDP)",
-  ALLKURE_KRAS_02: "✦ Exploratory (Pending GDP)",
-  ALLKURE_ALK_02: "✦ Exploratory",
-  ALLKURE_MET_02: "✦ Exploratory",
-  ALLKURE_MET_CBL02: "✦ Exploratory",
   CR8_6TD3: "ΔΔG −7.1 vs Roscovitine",
   DHTC1_9DUR: "5.4× Chiral MD Drop",
-  TRI_611: "Phase 1/2",
-  Pomalidomide: "FDA Approved",
+  TRI_611: "Phase 1/2 (9XZG)",
+  Pomalidomide: "FDA Approved (6H0F)",
   CC_885: "HREX FEP · 5HXB",
   MZ1: "HREX FEP · R69Q −1.2",
   ARV_771: "Uncrystallized Limit",
   ACBI1_FWZ: "HREX FEP · R69Q +4.8",
 };
 
-const E3_COLORS = { CRBN: "#EB653B", VHL: "#2563EB", "c-Cbl": "#0891B2", DDB1: "#6366F1" };
-const HIDDEN_GLUE_IDS = new Set(["R2_04_LEAD2_C5Me", "LEAD3_GE02096", "LEAD2_GE01852", "HYB1_Benzox6_3Quin", "R2_04_2FQ"]);
+const E3_COLORS = { CRBN: "#EB653B", VHL: "#2563EB", DDB1: "#6366F1" };
+const HIDDEN_GLUE_IDS = new Set();
 
 const state = {
   studioData: null,
@@ -53,7 +41,7 @@ const $ = (id) => document.getElementById(id);
 
 async function init() {
   try {
-    state.studioData = await (await fetch("studio_data.json?v=2")).json();
+    state.studioData = await (await fetch("studio_data.json?v=3")).json();
   } catch (e) {
     console.error("Failed to load studio_data.json", e);
   }
@@ -61,17 +49,13 @@ async function init() {
   setupProteinMenu();
   const params = new URLSearchParams(window.location.search);
   const demo = params.get("demo");
-  if (demo === "showcase" || demo === "alk-fep" || demo === "cbl-cloud") {
-    const preset = demo === "alk-fep"
-      ? [{ id: "ALK", glueId: "ALLKURE_ALK_01", dmsOpen: true, rep: "atoms" }]
-      : demo === "cbl-cloud"
-      ? [{ id: "METex14", glueId: "ALLKURE_MET_CBL01", dmsOpen: true, rep: "ribbon" }]
-      : [
-          { id: "ALK",     glueId: "ALLKURE_ALK_01",    dmsOpen: true,  rep: "ribbon" },
-          { id: "MET",     glueId: "ALLKURE_MET_01",    dmsOpen: false, rep: "ribbon" },
-          { id: "METex14", glueId: "ALLKURE_MET_CBL01", dmsOpen: true,  rep: "ribbon" },
-          { id: "CDK12",   glueId: "CR8_6TD3",          dmsOpen: false, rep: "ribbon" },
-        ];
+  if (demo === "showcase") {
+    const preset = [
+      { id: "ALK",   glueId: "TRI_611",    dmsOpen: false, rep: "ribbon" },
+      { id: "CDK12", glueId: "CR8_6TD3",   dmsOpen: false, rep: "ribbon" },
+      { id: "ENL",   glueId: "DHTC1_9DUR", dmsOpen: false, rep: "ribbon" },
+      { id: "BRD4",  glueId: "MZ1",        dmsOpen: true,  rep: "ribbon" },
+    ];
     for (const item of preset) {
       state.slots.push({
         id: item.id,
@@ -92,13 +76,6 @@ async function init() {
     }
     renderPills();
     await rebuildStage();
-    if (demo === "showcase") {
-      const metPane = state.slots[1] && state.slots[1].paneEl;
-      if (metPane) {
-        const btn = metPane.querySelector('.glue-pill[data-gid="ALLKURE_MET_01"]');
-        if (btn && btn.onmouseenter) btn.onmouseenter();
-      }
-    }
   } else {
     await toggleProtein("ALK");
   }
@@ -481,9 +458,7 @@ async function rebuildStage() {
     const dmsData = activeGlue
       ? (activeGlue.dms_override || (!activeGlue.is_discovery ? getDmsSummary(slot.id) : null))
       : null;
-    const dmsBtnLbl = activeGlue && activeGlue.id === "ALLKURE_ALK_01" ? "FEP"
-                    : activeGlue && activeGlue.id === "ALLKURE_MET_CBL01" ? "4A4C E2"
-                    : "DMS / FEP";
+    const dmsBtnLbl = "DMS / FEP";
     const dmsVisibleCls = activeGlue && dmsData && slot.complexFormed && !slot.needsBindAnim ? "visible" : "";
     const dmsHtml = activeGlue && dmsData
       ? `<div class="dms-wrap ${dmsVisibleCls}">
